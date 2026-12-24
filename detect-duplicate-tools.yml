@@ -94,9 +94,10 @@ jobs:
       - name: If duplicates create issue
         if: >-
           contains(steps.detect-duplicates.outputs.response, 'DUPLICATES_FOUND')
-        run: |
-          gh issue create --title "Duplicate Tools Detected" \
-            --body-file ${{ steps.detect-duplicates.outputs.response-file }} \
-            --label "genai,documentation"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESPONSE_FILE: ${{ steps.detect-duplicates.outputs.response-file }}
+        run: |
+          gh issue create --title "Duplicate Tools Detected" \
+            --body-file "$RESPONSE_FILE" \
+            --label "genai,documentation"
