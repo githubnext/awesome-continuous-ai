@@ -96,7 +96,8 @@ jobs:
           contains(steps.detect-duplicates.outputs.response, 'DUPLICATES_FOUND')
         run: |
           gh issue create --title "Duplicate Tools Detected" \
-            --body-file ${{ steps.detect-duplicates.outputs.response-file }} \
+            --body-file "$RESPONSE_FILE" \
             --label "genai,documentation"
         env:
+          RESPONSE_FILE: ${{ steps.detect-duplicates.outputs.response-file }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
